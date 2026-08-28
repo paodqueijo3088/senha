@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas Numéricas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        input, button {
+            padding: 10px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #075e54;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #05473f;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+        }
+        li {
+            background: #e9e9e9;
+            margin: 4px 0;
+            padding: 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Gerador de Senhas Numéricas</h2>
+    <label for="qtd">Quantidade de senhas:</label>
+    <input type="number" id="qtd" min="1" max="50" value="5">
+    
+    <button onclick="gerarSenhas()">Gerar Senhas</button>
+
+    <ul id="listaSenhas"></ul>
+</div>
+
+<script>
+    function gerarSenhas() {
+        const quantidade = document.getElementById('qtd').value;
+        const lista = document.getElementById('listaSenhas');
+        lista.innerHTML = '';
+
+        for (let i = 0; i < quantidade; i++) {
+            // Gera um número aleatório de até 5 dígitos (0 a 99999)
+            const numero = Math.floor(Math.random() * 100000);
+            // Formata para garantir 5 dígitos preenchendo com zeros à esquerda
+            const senha = String(numero).padStart(5, '0');
+            
+            const item = document.createElement('li');
+            item.textContent = senha;
+            lista.appendChild(item);
+        }
+    }
+</script>
+
+</body>
+</html>
